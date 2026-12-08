@@ -14,7 +14,7 @@
    COLOUR+TYPE: crema #F2EADA, marrón #4F4239, coral #F74A33, mostaza #DBC26A; títulos en Chido, texto en Archivo ancha.
    LAYOUT: barra marrón, título gigante, chips fijos, secciones con borde rasgado; #tv = lienzo 16:9 que rota. */
 @font-face{font-family:Chido;src:url(fonts/chido.otf) format("opentype");font-display:swap}
-:root{color-scheme:light;--cr:#F2EADA;--cr2:#E9DEC8;--br:#4F4239;--br2:#3A302A;--co:#F74A33;--mo:#DBC26A;--sa:#93937D;--h:'Chido','Archivo',system-ui,sans-serif;--b:'Archivo',system-ui,sans-serif}
+:root{--torn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 18V7l6 3 7-6 8 5 6-4 9 6 7-5 8 4 6-6 9 7 7-4 8 3 6-5 9 6 7-4 8 5 4-3 5-2V18z'/%3E%3C/svg%3E") 0 0/240px 18px repeat-x;color-scheme:light;--cr:#F2EADA;--cr2:#E9DEC8;--br:#4F4239;--br2:#3A302A;--co:#F74A33;--mo:#DBC26A;--sa:#93937D;--h:'Chido','Archivo',system-ui,sans-serif;--b:'Archivo',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cr) url(img/papel.jpg) 0 0/500px repeat;color:var(--br);font:16px/1.5 var(--b);overflow-x:clip;font-stretch:112%}
 h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
@@ -30,23 +30,18 @@ h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.02;text-wra
 .bar{background:var(--br);color:var(--cr);display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px);flex-wrap:wrap}
 .logo{font-family:var(--h);font-size:34px;color:var(--co);line-height:1}
 .bar .sub{font-size:12px;opacity:.8;line-height:1.3}
-.bar .sp{flex:1}
-.tvbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--cr);color:var(--cr);text-decoration:none;font-weight:700;font-size:14px}
-.tvbtn:hover,.tvbtn:focus-visible{background:var(--cr);color:var(--br);outline:none}
 </style>
-<div class="top">Hecho al momento · Precios en dólares a <b>tasa BCV</b></div>
+<div class="top">Precios en dólares a <b>tasa BCV</b></div>
 <header class="bar">
   <div><div class="logo">CUATE</div><div class="sub">Comida mexicana · Maracaibo</div></div>
-  <div class="sp"></div>
-  <a class="tvbtn" href="#tv">Ver modo TV</a>
-</header>
+  </header>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) max(5vw,16px) 24px;max-width:1240px;margin:0 auto}
-.hero h1{font-size:clamp(52px,9vw,112px);color:var(--br)}
+.hero h1{font-size:clamp(52px,8vw,96px);color:var(--br)}
 .hero h1 .ac{color:var(--co)}
 .hero p{font-size:17px;max-width:34ch;margin:16px 0 0}
-.heroimg{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;border:3px solid var(--br)}
+.heroimg{position:relative;aspect-ratio:5/4;border-radius:18px;overflow:hidden;border:3px solid var(--br)}
 .heroimg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .stk{position:absolute;left:16px;bottom:16px;background:var(--mo);color:var(--br);font-family:var(--h);font-size:22px;padding:8px 14px;border-radius:12px;transform:rotate(-4deg);border:2px solid var(--br)}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.hero p{max-width:none}}
@@ -54,7 +49,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.02;text-wra
 <section class="hero">
   <div>
     <h1><span class="ln">QUE SE TE</span> <span class="ln"><span class="ac">ANTOJA</span> HOY</span></h1>
-    <p>Tacos, tostadas, platos fuertes y todo lo que va con ellos. Toca una categoría para saltar directo.</p>
+    <p>Tacos, tostadas, platos fuertes y todo lo que va con ellos.</p>
   </div>
   <div class="heroimg"><img src="img/hero.jpg" alt="Mesa compartida en Cuate"><div class="stk">Ven con tu cuate</div></div>
 </section>
@@ -71,13 +66,12 @@ h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.02;text-wra
 .sec{padding:clamp(36px,5vw,64px) max(5vw,16px) 8px;max-width:1240px;margin:0 auto;scroll-margin-top:64px}
 .sec>h2{font-size:clamp(40px,6vw,68px);text-align:center}
 .sec>.lead{text-align:center;color:var(--co);font-weight:700;margin:6px 0 0}
-.torn{height:18px;background:var(--br);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 18V7l6 3 7-6 8 5 6-4 9 6 7-5 8 4 6-6 9 7 7-4 8 3 6-5 9 6 7-4 8 5 4-3V18z'/%3E%3C/svg%3E") 0 0/240px 18px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 18V7l6 3 7-6 8 5 6-4 9 6 7-5 8 4 6-6 9 7 7-4 8 3 6-5 9 6 7-4 8 5 4-3V18z'/%3E%3C/svg%3E") 0 0/240px 18px repeat-x;margin-top:40px}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:28px}
-.card{background:#FBF7EE;border:2px solid var(--br);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card{background:#FBF7EE;border:2px solid var(--br);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .card .ph{position:relative;aspect-ratio:4/3;background:var(--cr2)}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .card .ph.cut{background:var(--mo)}.card .ph.cut img{object-fit:contain;padding:14px 0 0}
-.num{position:absolute;top:12px;left:12px;background:var(--br);color:var(--cr);font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
 .card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tag{color:var(--co);font-size:12px;font-weight:700;letter-spacing:.04em}
 .card h3{font-size:30px}
@@ -87,7 +81,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.02;text-wra
 .card .ft{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1.5px dashed var(--cr2)}
 .card .price{font-size:24px}
 .card .ft small{font-size:12px;color:#7a6a5f}
-.list{margin-top:24px;background:#FBF7EE;border:2px solid var(--br);border-radius:22px;padding:8px 20px}
+.list{margin-top:24px;background:#FBF7EE;border:2px solid var(--br);border-radius:16px;padding:8px 20px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1.5px dashed var(--cr2)}
 .row:last-child{border-bottom:0}
 .row b{font-family:var(--h);font-weight:400;font-size:24px;line-height:1.1}
@@ -95,10 +89,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.02;text-wra
 .row .price{font-size:19px;text-align:right}
 .chipsline{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;justify-content:center}
 .chipsline span{border:2px solid var(--br);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;background:#FBF7EE}
-.promo .card{border-color:var(--co)}
-.promo .card .bd{background:var(--co);color:#fff}
-.promo .card p{color:#ffe9e4}.promo .tag{color:var(--mo)}
-.promo .card .ft{border-top-color:#ff8f7e}
+.plist{background:var(--co);border-color:var(--co);color:#fff}.plist .row b,.plist .row .price{color:#fff}.plist .row p{color:#ffe7e1}.plist .row{border-bottom-color:#ff9a8a}
 </style>
 <style>
 /* motion: ease-out-quint, revelado que solo mejora un estado ya visible */
@@ -151,11 +142,13 @@ dialog.pop::backdrop{background:rgba(40,28,20,.55)}
 <main id="menu"></main>
 
 <style>
-footer{background:var(--br);color:var(--cr);padding:40px max(5vw,16px);margin-top:56px;text-align:center}
+footer{background:var(--br);color:var(--cr);padding:40px max(5vw,16px) 28px;margin-top:72px;text-align:center}
 footer .logo{font-size:56px}
 footer p{margin:8px 0 0;font-size:14px;opacity:.85}
+.tvlink{color:var(--cr);display:inline-block;padding:12px 4px;min-height:44px}
+footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:var(--br);-webkit-mask:var(--torn);mask:var(--torn)}
 </style>
-<footer><div class="logo">CUATE</div><p>Precios en dólares, referencia tasa BCV. Salsas sin costo adicional.</p></footer>
+<footer><div class="logo">CUATE</div><p>Precios en dólares, referencia tasa BCV. Salsas sin costo adicional.</p><p><a class="tvlink" href="#tv">Abrir modo TV</a></p></footer>
 
 <style>
 #tv{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;cursor:none}
@@ -261,20 +254,19 @@ const na=s=>String(s).normalize('NFD').replace(/[\u0300\u0301\u0308]/g,'').norma
 const e2=s=>esc(na(s));
 
 /* celular */
-let k=0;
 $('#chips').innerHTML=M.map(c=>`<a href="#${c.id}">${esc(c.t.charAt(0)+c.t.slice(1).toLowerCase())}</a>`).join('')+'<a href="#salsas">Salsas</a>';
 $('#menu').innerHTML=M.map(c=>{
   const ph=c.items.filter(i=>i.img), tx=c.items.filter(i=>!i.img);
   return `<section class="sec${c.promo?' promo':''}" id="${c.id}"><h2>${e2(c.t)}</h2>${c.lead?`<p class="lead">${esc(c.lead)}</p>`:''}
-  ${c.promo?`<div class="grid">${c.items.map(i=>`<article class="card">${i.img?`<div class="ph"><img loading="lazy" src="img/${i.img}.jpg" alt="${esc(i.n)}"></div>`:''}<div class="bd"><h3>${e2(i.n)}</h3><p>${esc(i.d)}</p><div class="ft"><span class="price">$${i.p}</span></div></div></article>`).join('')}</div>`:''}
-  ${!c.promo&&ph.length?`<div class="grid">${ph.map(i=>`<article class="card"><div class="ph${i.cut?' cut':''}"><img loading="lazy" src="img/${i.img}.${i.cut?'png':'jpg'}" alt="${esc(i.n)}"><span class="num">${String(++k).padStart(2,'0')}</span></div><div class="bd"><h3>${e2(i.n)}</h3><p>${esc(i.d)}</p>${i.o?`<div class="opts">${i.o.map(o=>`<span>${esc(o)}</span>`).join('')}</div>`:''}<div class="ft"><span class="price">${i.p?'$'+i.p:'Pregunta por ella'}</span>${c.id==='tacos'?'<small>c/u</small>':''}</div></div></article>`).join('')}</div>`:''}
+  ${c.promo?`<div class="list plist">${c.items.map(i=>`<div class="row"><b>${e2(i.n)}</b><span class="price">$${i.p}</span><p>${esc(i.d)}</p></div>`).join('')}</div>`:''}
+  ${!c.promo&&ph.length?`<div class="grid">${ph.map(i=>`<article class="card"><div class="ph${i.cut?' cut':''}"><img loading="lazy" src="img/${i.img}.${i.cut?'png':'jpg'}" alt="${esc(i.n)}"></div><div class="bd"><h3>${e2(i.n)}</h3><p>${esc(i.d)}</p>${i.o?`<div class="opts">${i.o.map(o=>`<span>${esc(o)}</span>`).join('')}</div>`:''}<div class="ft"><span class="price">${i.p?'$'+i.p:'Pregunta por ella'}</span>${c.id==='tacos'?'<small>c/u</small>':''}</div></div></article>`).join('')}</div>`:''}
   ${!c.promo&&tx.length?`<div class="list">${tx.map(i=>`<div class="row"><b>${e2(i.n)}</b><span class="price">${i.p?'$'+i.p:''}</span>${i.d?`<p>${esc(i.d)}</p>`:''}</div>`).join('')}</div>`:''}
   </section>`}).join('')+
  `<section class="sec" id="salsas"><h2>SALSAS</h2><p class="lead">Sin costo</p><div class="chipsline">${SALSAS.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
-  <h2 style="margin-top:40px;font-size:clamp(32px,4vw,48px);text-align:center">ADICIONALES</h2><div class="chipsline">${ADIC.map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="torn"></div></section>`;
+  <h2 style="margin-top:40px;font-size:clamp(32px,4vw,48px);text-align:center">ADICIONALES</h2><div class="chipsline">${ADIC.map(s=>`<span>${esc(s)}</span>`).join('')}</div></section>`;
 
 {
- const dsec=`<section class="sec dia" id="dia"><h2>PROMOS DEL DIA</h2><p class="lead">Martes, miércoles y jueves</p><div class="grid">${DIAS.map(x=>`<article class="card${x.dow===HOY?' hoy':''}"><div class="ph"><img loading="lazy" src="img/${x.img}.jpg" alt="${esc(x.n)}"></div><div class="bd"><span class="dpill">${x.dow===HOY?'Hoy · ':''}${esc(x.dia)}</span><h3>${e2(x.n)}</h3><p>${esc(x.d)}</p><div class="ft"><span class="price">${x.p?'$'+x.p:esc(x.tag)}${x.antes?`<span class="antes">$${x.antes}</span>`:''}</span></div></div></article>`).join('')}</div></section>`;
+ const dsec=`<section class="sec dia" id="dia"><h2>PROMOS DEL DIA</h2><div class="grid">${DIAS.map(x=>`<article class="card${x.dow===HOY?' hoy':''}"><div class="ph"><img loading="lazy" src="img/${x.img}.jpg" alt="${esc(x.n)}"></div><div class="bd"><span class="dpill">${x.dow===HOY?'Hoy · ':''}${esc(x.dia)}</span><h3>${e2(x.n)}</h3><p>${esc(x.d)}</p><div class="ft"><span class="price">${x.p?'$'+x.p:esc(x.tag)}${x.antes?`<span class="antes">$${x.antes}</span>`:''}</span></div></div></article>`).join('')}</div></section>`;
  document.getElementById('promos').insertAdjacentHTML('afterend',dsec);
  document.querySelector('#chips a[href="#promos"]').insertAdjacentHTML('afterend','<a href="#dia">Promos del día</a>');
 }
