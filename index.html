@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuate · Menú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,400;112,700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Menú digital de Cuate, restaurante de comida mexicana: tacos, burritos, bowls, chilaquiles, promos y bebidas con fotos y precios en dólares. En el celular se recorre por categorías con fichas de foto; en el modo TV es un tablero de tres paneles donde la lista y la foto cambian solas. Estilo papel kraft con marrón, crema y rojo coral, tipo menú de taquería.">
+<style>
+/* VOICE: taquería callejera, alegre y directa; habla como Cuate.
+   IDEA: el menú de papel kraft de Cuate convertido en cartelera; pantallas que rotan como un menuboard.
+   PICTURE: las fotos reales del fotógrafo, grandes, en fichas y en pantallas completas.
+   COLOUR+TYPE: crema #F2EADA, marrón #4F4239, coral #F74A33, mostaza #DBC26A; títulos en Chido, texto en Archivo ancha.
+   LAYOUT: barra marrón, título gigante, chips fijos, secciones con borde rasgado; #tv = lienzo 16:9 que rota. */
+@font-face{font-family:Chido;src:url(fonts/chido.otf) format("opentype");font-display:swap}
+:root{color-scheme:light;--cr:#F2EADA;--cr2:#E9DEC8;--br:#4F4239;--br2:#3A302A;--co:#F74A33;--mo:#DBC26A;--sa:#93937D;--h:'Chido','Archivo',system-ui,sans-serif;--b:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cr) url(img/papel.jpg) 0 0/500px repeat;color:var(--br);font:16px/1.5 var(--b);overflow-x:clip;font-stretch:112%}
+h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+.price{font-family:var(--b);font-weight:700;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--br2);color:var(--cr);font-size:13px;text-align:center;padding:8px 16px;letter-spacing:.02em}
+.top b{color:var(--mo);font-weight:700}
+.bar{background:var(--br);color:var(--cr);display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:var(--h);font-size:34px;color:var(--co);line-height:1}
+.bar .sub{font-size:12px;opacity:.8;line-height:1.3}
+.bar .sp{flex:1}
+.tvbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--cr);color:var(--cr);text-decoration:none;font-weight:700;font-size:14px}
+.tvbtn:hover,.tvbtn:focus-visible{background:var(--cr);color:var(--br);outline:none}
+</style>
+<div class="top">Hecho al momento · Precios en dólares a <b>tasa BCV</b></div>
+<header class="bar">
+  <div><div class="logo">CUATE</div><div class="sub">Comida mexicana · Maracaibo</div></div>
+  <div class="sp"></div>
+  <a class="tvbtn" href="#tv">Ver modo TV</a>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) max(5vw,16px) 24px;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(52px,9vw,112px);color:var(--br)}
+.hero h1 span{color:var(--co)}
+.hero p{font-size:17px;max-width:34ch;margin:16px 0 0}
+.heroimg{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;border:3px solid var(--br)}
+.heroimg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.stk{position:absolute;left:16px;bottom:16px;background:var(--mo);color:var(--br);font-family:var(--h);font-size:22px;padding:8px 14px;border-radius:12px;transform:rotate(-4deg);border:2px solid var(--br)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero p{max-width:none}}
+</style>
+<section class="hero">
+  <div>
+    <h1>QUE SE TE <span>ANTOJA</span> HOY</h1>
+    <p>Tacos, tostadas, platos fuertes y todo lo que va con ellos. Toca una categoría para saltar directo.</p>
+  </div>
+  <div class="heroimg"><img src="img/hero.jpg" alt="Mesa compartida en Cuate"><div class="stk">Ven con tu cuate</div></div>
+</section>
+
+<style>
+.chips{position:sticky;top:0;z-index:5;background:var(--cr) url(img/papel.jpg) 0 0/500px repeat;border-bottom:2px solid var(--br);padding:10px max(5vw,16px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:2px solid var(--br);color:var(--br);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.chips a.on,.chips a:hover,.chips a:focus-visible{background:var(--br);color:var(--cr);outline:none}
+</style>
+<nav class="chips" id="chips" aria-label="Categorías"></nav>
+
+<style>
+.sec{padding:clamp(36px,5vw,64px) max(5vw,16px) 8px;max-width:1240px;margin:0 auto;scroll-margin-top:64px}
+.sec>h2{font-size:clamp(40px,6vw,68px);text-align:center}
+.sec>.lead{text-align:center;color:var(--co);font-weight:700;margin:6px 0 0}
+.torn{height:18px;background:var(--br);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 18V7l6 3 7-6 8 5 6-4 9 6 7-5 8 4 6-6 9 7 7-4 8 3 6-5 9 6 7-4 8 5 4-3V18z'/%3E%3C/svg%3E") 0 0/240px 18px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 18V7l6 3 7-6 8 5 6-4 9 6 7-5 8 4 6-6 9 7 7-4 8 3 6-5 9 6 7-4 8 5 4-3V18z'/%3E%3C/svg%3E") 0 0/240px 18px repeat-x;margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:28px}
+.card{background:#FBF7EE;border:2px solid var(--br);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:4/3;background:var(--cr2)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .ph.cut{background:var(--mo)}.card .ph.cut img{object-fit:contain;padding:14px 0 0}
+.num{position:absolute;top:12px;left:12px;background:var(--br);color:var(--cr);font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{color:var(--co);font-size:12px;font-weight:700;letter-spacing:.04em}
+.card h3{font-size:30px}
+.card p{margin:0;font-size:14px;color:#6a5a4f}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.opts span{font-size:12px;font-weight:700;border:1.5px solid var(--sa);color:var(--br);border-radius:999px;padding:2px 10px}
+.card .ft{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1.5px dashed var(--cr2)}
+.card .price{font-size:24px}
+.card .ft small{font-size:12px;color:#7a6a5f}
+.list{margin-top:24px;background:#FBF7EE;border:2px solid var(--br);border-radius:22px;padding:8px 20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1.5px dashed var(--cr2)}
+.row:last-child{border-bottom:0}
+.row b{font-family:var(--h);font-weight:400;font-size:24px;line-height:1.1}
+.row p{grid-column:1/-1;margin:0;font-size:14px;color:#6a5a4f}
+.row .price{font-size:19px;text-align:right}
+.chipsline{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;justify-content:center}
+.chipsline span{border:2px solid var(--br);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;background:#FBF7EE}
+.promo .card{border-color:var(--co)}
+.promo .card .bd{background:var(--co);color:#fff}
+.promo .card p{color:#ffe9e4}.promo .tag{color:var(--mo)}
+.promo .card .ft{border-top-color:#ff8f7e}
+</style>
+<main id="menu"></main>
+
+<style>
+footer{background:var(--br);color:var(--cr);padding:40px max(5vw,16px);margin-top:56px;text-align:center}
+footer .logo{font-size:56px}
+footer p{margin:8px 0 0;font-size:14px;opacity:.85}
+</style>
+<footer><div class="logo">CUATE</div><p>Precios en dólares, referencia tasa BCV. Salsas sin costo adicional.</p></footer>
+
+<style>
+#tv{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;cursor:none}
+body.tv{overflow:hidden}body.tv #tv{display:flex}
+.stage{width:1920px;height:1080px;position:relative;transform-origin:center;flex:none;overflow:hidden;background:var(--br);display:grid;grid-template-columns:560px 1fr 700px;grid-template-rows:1fr 70px;gap:0}
+.pa{background:var(--cr) url(img/papel.jpg) 0 0/500px repeat;display:flex;flex-direction:column;border-right:6px solid var(--br)}
+.pa .ph{height:330px;position:relative;overflow:hidden}
+.pa .ph img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+.pa .ph .stamp{position:absolute;left:22px;bottom:-1px;background:var(--co);color:#fff;font-family:var(--h);font-size:34px;padding:8px 20px 6px;border-radius:16px 16px 0 0}
+.pa .lst{padding:26px 44px 0}
+.pa h2{font-size:88px;color:var(--br)}
+.pa .sub{font-weight:700;color:var(--co);font-size:28px;margin:4px 0 12px}
+.pb{background:var(--co);color:#fff;padding:56px 64px 0;position:relative;overflow:hidden}
+.pb .grp h2,.pb .it b,.pb .it .price{color:#fff}.pb .grp .k{color:var(--mo)}.pb .it i{color:#ffe1da}.pb .it{border-bottom-color:#ff8f7e}
+.bcv{position:absolute;top:22px;right:24px;z-index:2;background:var(--mo);color:var(--br);font-weight:700;font-size:22px;padding:6px 16px;border-radius:999px}
+.grp{position:absolute;inset:78px 64px 0;opacity:0;transform:translateY(24px);transition:opacity 1.4s ease,transform 1.4s ease}
+.grp.on{opacity:1;transform:none}
+.grp .k{font-weight:700;color:var(--co);font-size:26px;letter-spacing:.06em}
+.grp h2{font-size:104px;color:var(--br);margin:4px 0 22px}
+.pb{transition:background 1.4s ease}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 26px;padding:12px 0;border-bottom:3px dashed #d9cdb5}
+.it b{font-family:var(--h);font-weight:400;font-size:44px;line-height:1.05;color:var(--br)}
+.it .price{font-size:42px;color:var(--co)}
+.it i{grid-column:1/-1;font-style:normal;font-size:23px;color:#6a5a4f;line-height:1.3}
+.pa .it b{font-size:40px}.pa .it .price{font-size:38px}.pa .it i{font-size:21px}.pa .it{padding:9px 0}
+.pc{position:relative;overflow:hidden;background:var(--br2)}
+.shot{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.shot.on{opacity:1}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover;display:block}
+.pa .ph video{width:100%;height:100%;object-fit:cover;display:block}
+.shot.on img{animation:kb 14s ease-out forwards}
+.shot .cap{position:absolute;left:34px;right:34px;bottom:34px;background:var(--cr);border:5px solid var(--br);border-radius:28px;padding:22px 30px;display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.shot .cap b{font-family:var(--h);font-weight:400;font-size:52px;line-height:1;color:var(--br)}
+.shot .cap .price{font-size:46px;color:var(--co)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.tvfoot{grid-column:1/-1;background:var(--br);color:var(--cr);display:flex;align-items:center;gap:30px;padding:0 44px;font-size:26px}
+.tvfoot .logo{font-size:48px}
+.tvfoot .sp{flex:1}
+.tvx{position:fixed;top:12px;right:12px;z-index:60;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(0,0,0,.55);color:#fff;font:700 14px var(--b);opacity:0;transition:opacity .3s;cursor:pointer;text-decoration:none;display:none;align-items:center}
+body.tv .tvx{display:inline-flex}
+body.tv.mv .tvx{opacity:1}body.tv.mv #tv{cursor:default}
+</style>
+<a class="tvx" href="#">Salir del modo TV</a>
+<div id="tv" aria-label="Menú en modo TV"><div class="stage" id="stage"></div></div>
+
+<script>
+{
+const M=[
+ {id:'promos',t:'PROMOS',lead:'',promo:1,items:[
+  {n:'Promo 1',d:'3 tacos de birria o pollo + refresco personal',p:'10.50'},
+  {n:'Promo 2',d:'6 tacos de birria o pollo + 2 refrescos personales',p:'19.50'},
+  {n:'Promo 3',d:'3 tacos con queso de birria o pollo + refresco personal',p:'12'},
+  {n:'Promo 4',d:'6 tacos con queso de birria o pollo + 2 refrescos personales',p:'22.50'},
+  {n:'Promo 5',d:'2 burritos + refresco de 1.5 L',p:'24'},
+  {n:'Promo Kids',d:'Servicio de nuggets + papas fritas',p:'9'}]},
+ {id:'tostadas',t:'TOSTADAS',lead:'',items:[
+  {n:'Tostadas para 2',d:'6 tostadas con carne molida, guacamole, frijoles, pico de gallo y queso mozzarella',p:'15',img:'tostadas-2',tag:'6 tostadas'},
+  {n:'Tostadas para 4',d:'12 tostadas con carne molida, guacamole, frijoles, pico de gallo y queso mozzarella',p:'30',img:'tostadas',tag:'12 tostadas'}]},
+ {id:'tacos',t:'TACOS',lead:'$3.75 cada uno',items:[
+  {n:'Birria',d:'Carne de res desmechada y adobada con chiles mexicanos, mix de cebolla, cilantro y limón',p:'3.75',img:'tacos-birria',tag:'Tacos'},
+  {n:'Pastor',d:'Lomo de cerdo adobado, piña, limón y salsa endiablada',p:'3.75',img:'tacos-pastor',tag:'Tacos'},
+  {n:'Tacos dorados',d:'Tortilla de maíz frita con carne molida, guacamole, pico de gallo, frijoles y queso mozzarella',p:'3.75',img:'taco-dorado',tag:'Crujientes'},
+  {n:'Pollo',d:'Pollo, mix de cebolla y cilantro, limón y salsa endiablada',p:'3.75'},
+  {n:'Adicional con queso',d:'',p:'4.5'}]},
+ {id:'grandes',t:'PLATOS FUERTES',lead:'',items:[
+  {n:'Burritos',d:'Tortilla de trigo, arroz, frijoles rojos, mix de cebolla y cilantro, queso mozzarella, guacamole',p:'12',img:'burritos',tag:'Para llenar',o:['Birria','Pollo','Pollo crispy']},
+  {n:'Burrito Jr.',d:'',p:'7'},
+  {n:'Bowls',d:'Arroz, frijoles rojos, pico de gallo, queso mozzarella, guacamole, nata y totopos',p:'12',img:'bowls',tag:'Sin tortilla',o:['Birria','Pollo','Pollo crispy']},
+  {n:'Pizza birria',d:'Con consomé de birria para acompañar',p:'20',img:'pizza-birria',tag:'Birria'},
+  {n:'Ramen',d:'Ramen de carne con caldo de birria y queso mozzarella con vegetales',p:'9',img:'ramen',tag:'Caldo de birria'},
+  {n:'Chimichangas',d:'Tortillas de trigo fritas con arroz, guacamole, frijoles rojos, mix de cebolla y cilantro, queso y la proteína de su elección',p:'12'},
+  {n:'Fajitas para 1',d:'3 tortillas de trigo con pollo o carne salteados con vegetales + guacamole, nata y queso',p:'15'},
+  {n:'Fajitas para 2',d:'6 tortillas de trigo con pollo o carne salteados con vegetales + guacamole, nata y queso',p:'27'}]},
+ {id:'tortilla',t:'TORTILLA Y QUESO',lead:'',items:[
+  {n:'Chilaquiles',d:'Tortilla frita en salsa roja especial de la casa, queso y proteína a elección',p:'8.5',img:'chilaquiles',tag:'Salsa de la casa',o:['Birria','Pollo','Carne molida']},
+  {n:'Flautas',d:'Tortilla de maíz frita rellena, ahogada en guacamole, nata y pico de gallo',p:'7.5',img:'flautas',tag:'Crujientes',o:['Birria','Pollo']},
+  {n:'Quesadillas rellenas',d:'Tortilla de trigo con mozzarella fundido, proteína a elección y guacamole',p:'6',img:'quesadillas-rellenas',tag:'Quesadillas',o:['Birria','Pollo','Carne molida']},
+  {n:'Quesadillas',d:'Tortilla de trigo rellena de queso mozzarella fundido y un toque de guacamole',p:'3.75'}]},
+ {id:'picar',t:'PARA PICAR',lead:'',items:[
+  {n:'Nachos',d:'Cama de tortillas fritas con chili, queso cheddar fundido y topping de pico de gallo',p:'9',img:'nachos',tag:'Para compartir'},
+  {n:'Dorilocos',d:'Doritos o totopos con pico de gallo, nata, guacamole, proteína a elección y lluvia de cheddar',p:'7.5',img:'dorilocos',tag:'O tostilocos',o:['Birria','Pollo','Carne molida']},
+  {n:'Totopos',d:'Con guacamole, pico de gallo y queso fundido para untar',p:'3',img:'totopos',tag:'Entrada'},
+  {n:'Nuggets',d:'Nuggets de pollo tradicionales',p:'6',img:'nuggets',tag:'Para los peques'},
+  {n:'Mini-quesadillas',d:'Servicio de 4 mini-quesadillas rellenas',p:'10.50'},
+  {n:'Elote',d:'Bañado en nata, queso madurado y un ligero topping de Tajín',p:'4.5'},
+  {n:'Papas pequeñas',d:'Tradicionales o con paprika',p:'3'},
+  {n:'Papas medianas',d:'Tradicionales o con paprika',p:'4.5'},
+  {n:'Papas grandes',d:'Tradicionales o con paprika',p:'9'}]},
+ {id:'bebidas',t:'BEBIDAS',lead:'',items:[
+  {n:'Coca-Cola o Pepsi',d:'',p:'1.5'},{n:'Refresco de sabores',d:'',p:'1.5'},{n:'Refresco 1.5 L',d:'',p:'3'},
+  {n:'Nestea',d:'',p:'3'},{n:'Té Lipton',d:'',p:'3'},{n:'Té negro',d:'',p:'3'},{n:'Té de Jamaica',d:'',p:'3'}]}
+];
+const SALSAS=['Valentina','Roja (picante)','Guacamole'];
+const ADIC=['Cebolla encurtida','Queso','Guacamole','Pico de gallo','Nata','Servicio de tostadas'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const na=s=>String(s).normalize('NFD').replace(/[\u0300\u0301\u0308]/g,'').normalize('NFC');
+const e2=s=>esc(na(s));
+
+/* celular */
+let k=0;
+$('#chips').innerHTML=M.map(c=>`<a href="#${c.id}">${esc(c.t.charAt(0)+c.t.slice(1).toLowerCase())}</a>`).join('')+'<a href="#salsas">Salsas</a>';
+$('#menu').innerHTML=M.map(c=>{
+  const ph=c.items.filter(i=>i.img), tx=c.items.filter(i=>!i.img);
+  return `<section class="sec${c.promo?' promo':''}" id="${c.id}"><h2>${e2(c.t)}</h2>${c.lead?`<p class="lead">${esc(c.lead)}</p>`:''}
+  ${c.promo?`<div class="grid">${c.items.map(i=>`<article class="card">${i.img?`<div class="ph"><img loading="lazy" src="img/${i.img}.jpg" alt="${esc(i.n)}"></div>`:''}<div class="bd"><h3>${e2(i.n)}</h3><p>${esc(i.d)}</p><div class="ft"><span class="price">$${i.p}</span></div></div></article>`).join('')}</div>`:''}
+  ${!c.promo&&ph.length?`<div class="grid">${ph.map(i=>`<article class="card"><div class="ph${i.cut?' cut':''}"><img loading="lazy" src="img/${i.img}.${i.cut?'png':'jpg'}" alt="${esc(i.n)}"><span class="num">${String(++k).padStart(2,'0')}</span></div><div class="bd"><h3>${e2(i.n)}</h3><p>${esc(i.d)}</p>${i.o?`<div class="opts">${i.o.map(o=>`<span>${esc(o)}</span>`).join('')}</div>`:''}<div class="ft"><span class="price">${i.p?'$'+i.p:'Pregunta por ella'}</span>${c.id==='tacos'?'<small>c/u</small>':''}</div></div></article>`).join('')}</div>`:''}
+  ${!c.promo&&tx.length?`<div class="list">${tx.map(i=>`<div class="row"><b>${e2(i.n)}</b><span class="price">${i.p?'$'+i.p:''}</span>${i.d?`<p>${esc(i.d)}</p>`:''}</div>`).join('')}</div>`:''}
+  </section>`}).join('')+
+ `<section class="sec" id="salsas"><h2>SALSAS</h2><p class="lead">Sin costo</p><div class="chipsline">${SALSAS.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+  <h2 style="margin-top:40px;font-size:clamp(32px,4vw,48px);text-align:center">ADICIONALES</h2><div class="chipsline">${ADIC.map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="torn"></div></section>`;
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('#chips a').forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})})}},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+
+/* TV: tablero de 3 paneles; el de tacos queda fijo, la lista cambia cada 20 s y la foto cada 10 s */
+const SEG=20000;
+const C=id=>M.find(c=>c.id===id);
+const it=i=>`<div class="it"><b>${e2(i.n)}</b><span class="price">${i.p?'$'+i.p:''}</span>${i.d?`<i>${esc(i.d)}</i>`:''}</div>`;
+const TVD={'Promo 1':'3 tacos birria o pollo + refresco','Promo 2':'6 tacos birria o pollo + 2 refrescos','Promo 3':'3 tacos con queso + refresco','Promo 4':'6 tacos con queso + 2 refrescos','Promo 5':'2 burritos + refresco 1.5 L','Promo Kids':'Nuggets + papas fritas',
+'Tostadas para 2':'6 tostadas con carne molida y todo','Tostadas para 4':'12 tostadas con carne molida y todo',
+'Burritos':'Birria, pollo o pollo crispy','Bowls':'Arroz, frijoles, guacamole y nata','Pizza birria':'Con consomé para acompañar','Ramen':'Caldo de birria, mozzarella y vegetales','Chimichangas':'Burrito frito, proteína a elección','Fajitas para 1':'3 tortillas, pollo o carne','Fajitas para 2':'6 tortillas, pollo o carne',
+'Nachos':'Chili, cheddar y pico de gallo','Dorilocos':'O tostilocos, con nata y cheddar','Totopos':'Guacamole, pico de gallo y queso','Nuggets':'Nuggets de pollo tradicionales','Mini-quesadillas':'Servicio de 4, rellenas','Elote':'Nata, queso madurado y Tajín','Papas pequeñas':'Tradicionales o con paprika','Papas medianas':'Tradicionales o con paprika','Papas grandes':'Tradicionales o con paprika',
+'Chilaquiles':'Salsa roja de la casa y proteína','Flautas':'Ahogadas en guacamole y nata','Quesadillas rellenas':'Mozzarella, proteína y guacamole','Quesadillas':'Mozzarella fundido y guacamole'};
+const PH={promos:[['v:promos','Promo 2','19.50'],['v:consome','Promo 1','10.50']],tostadas:[['tost1','Tostadas para 2','15'],['tost2','Tostadas para 4','30']],grandes:[['v:burrito','Burritos','12'],['v:fajitas','Fajitas para 1','15'],['gr2','Pizza birria','20']],picar:[['v:dorilocos','Dorilocos','7.5'],['pic2','Nachos','9'],['pap1','Nuggets','6']],tortilla:[['tor1','Chilaquiles','8.5'],['tor2','Flautas','7.5']],bebidas:[['bebidas','Bebidas','']],salsas:[['salsas','Salsas','']]};
+const LEAD={salsas:'Sin costo'};
+const cats=M.filter(c=>c.id!=='tacos').map(c=>({id:c.id,t:c.t,k:LEAD[c.id]||'',items:c.items.map(i=>({n:i.n,d:TVD[i.n]||'',p:i.p}))}))
+ .concat([{id:'salsas',t:'SALSAS',k:'Sin costo',items:SALSAS.map(n=>({n,d:'',p:''})).concat([{n:'Adicionales',d:ADIC.join(' · '),p:''}])}]);
+const G=[];cats.forEach(c=>{const per=c.items.some(i=>i.d)?6:10;const n=Math.ceil(c.items.length/per);const sz=Math.ceil(c.items.length/n);for(let k=0;k<n;k++)G.push({...c,items:c.items.slice(k*sz,k*sz+sz),pg:n>1?`${k+1} de ${n}`:'',ph:PH[c.id]||[]})});
+const stage=$('#stage');
+const shots=Object.entries(PH).flatMap(([id,arr])=>arr.map(x=>({id,img:x[0],n:x[1],p:x[2]})));
+stage.innerHTML=`<section class="pa"><div class="ph"><video src="img/v-birria-plancha.mp4" poster="img/a-tacos.jpg" autoplay muted loop playsinline></video><span class="stamp">Birria en la plancha</span></div><div class="lst"><h2>TACOS</h2><div class="sub">$3.75 cada uno</div>${[{n:'Birria',d:'Res adobada con chiles mexicanos',p:'3.75'},{n:'Pastor',d:'Cerdo adobado, piña y salsa endiablada',p:'3.75'},{n:'Dorados',d:'Carne molida, guacamole y frijoles',p:'3.75'},{n:'Pollo',d:'Cebolla, cilantro y salsa endiablada',p:'3.75'},{n:'Con queso',d:'Cualquier taco',p:'4.5'}].map(it).join('')}</div></section>
+<section class="pb" id="pb"><span class="bcv">Precios en dólares · Tasa BCV</span>${G.map(g=>`<div class="grp">${g.k||g.pg?`<span class="k">${e2(g.k)}${g.k&&g.pg?' · ':''}${g.pg}</span>`:''}<h2>${e2(g.t)}</h2>${g.items.map(it).join('')}</div>`).join('')}</section>
+<section class="pc">${shots.map(x=>`<div class="shot">${x.img.startsWith('v:')?`<video src="img/v-${x.img.slice(2)}.mp4" muted loop playsinline preload="auto"></video>`:`<img src="img/c-${x.img}.jpg" alt="">`}<div class="cap"><b>${e2(x.n)}</b>${x.p?`<span class="price">$${x.p}</span>`:''}</div></div>`).join('')}</section>
+<footer class="tvfoot"><span class="logo">CUATE</span><span>Comida mexicana · Maracaibo</span><span class="sp"></span><span>Precios en dólares a tasa BCV</span></footer>`;
+const grps=[...stage.querySelectorAll('.grp')],shEls=[...stage.querySelectorAll('.shot')],pb=$('#pb');
+let gi=-1,t0=0,tmr=null,t1=null;
+function showG(n){gi=(n+G.length)%G.length;grps.forEach((g,i)=>g.classList.toggle('on',i===gi));
+ const mine=shots.map((x,i)=>x.id===G[gi].id?i:-1).filter(i=>i>=0);let j=G[gi].pg&&G[gi].pg[0]!=='1'?1:0;
+ const pic=()=>{shEls.forEach((e,i)=>{const on=i===mine[j%mine.length];e.classList.toggle('on',on);const v=e.querySelector('video');if(v){if(on){v.currentTime=0;v.play().catch(()=>{})}else v.pause()}});j++};
+ pic();clearInterval(t1);if(mine.length>1)t1=setInterval(pic,SEG/2)}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s})`}
+function route(){const tv=location.hash==='#tv';document.body.classList.toggle('tv',tv);clearInterval(tmr);clearInterval(t1);if(tv){fit();showG(0);tmr=setInterval(()=>showG(gi+1),SEG)}}
+addEventListener('resize',fit);addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(location.hash!=='#tv')return;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;showG(gi+d);clearInterval(tmr);tmr=setInterval(()=>showG(gi+1),SEG)});
+let mv;addEventListener('mousemove',()=>{document.body.classList.add('mv');clearTimeout(mv);mv=setTimeout(()=>document.body.classList.remove('mv'),2500)});
+route();
+}
+</script>
+</body>
+</html>
