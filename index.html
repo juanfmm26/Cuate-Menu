@@ -304,7 +304,7 @@ function popHoy(){
  setTimeout(()=>{if(d.isConnected&&typeof d.showModal==='function')d.showModal()},1400);
 }
 popHoy();
-/* TV: tablero de 3 paneles; el de tacos queda fijo, la lista cambia cada 20 s y la foto cada 10 s */
+/* TV: tablero de 3 paneles; los videos del panel derecho se cargan solo al mostrarse y se liberan al ocultarse (los TV tienen pocos decodificadores de video); el de tacos queda fijo, la lista cambia cada 20 s y la foto cada 10 s */
 const SEG=20000;
 const C=id=>M.find(c=>c.id===id);
 const money=p=>!p?'':/x/.test(p)?p:'$'+p;
@@ -322,15 +322,17 @@ const G=[];{const pg={id:'dia',t:PROMO_HOY?'HOY '+PROMO_HOY.dia.toUpperCase():'P
 cats.forEach(c=>{const per=c.items.some(i=>i.d)?6:10;const n=Math.ceil(c.items.length/per);const sz=Math.ceil(c.items.length/n);for(let k=0;k<n;k++)G.push({...c,items:c.items.slice(k*sz,k*sz+sz),pg:n>1?`${k+1} de ${n}`:'',ph:PH[c.id]||[]})});
 const stage=$('#stage');
 const shots=Object.entries(PH).flatMap(([id,arr])=>arr.map(x=>({id,img:x[0],n:x[1],p:x[2]})));
-stage.innerHTML=`<section class="pa"><div class="ph"><video src="img/v-birria-plancha.mp4" poster="img/a-tacos.jpg" autoplay muted loop playsinline></video><span class="stamp">Birria en la plancha</span></div><div class="lst"><h2>TACOS</h2><div class="sub">$3.75 cada uno</div>${[{n:'Birria',d:'Res adobada con chiles mexicanos',p:'3.75'},{n:'Pastor',d:'Cerdo adobado, piña y salsa endiablada',p:'3.75'},{n:'Dorados',d:'Carne molida, guacamole y frijoles',p:'3.75'},{n:'Pollo',d:'Cebolla, cilantro y salsa endiablada',p:'3.75'},{n:'Con queso',d:'Cualquier taco',p:'4.5'}].map(it).join('')}</div></section>
+stage.innerHTML=`<section class="pa"><div class="ph"><video src="img/v-birria-plancha.mp4" poster="img/p-birria-plancha.jpg" autoplay muted loop playsinline preload="auto"></video><span class="stamp">Birria en la plancha</span></div><div class="lst"><h2>TACOS</h2><div class="sub">$3.75 cada uno</div>${[{n:'Birria',d:'Res adobada con chiles mexicanos',p:'3.75'},{n:'Pastor',d:'Cerdo adobado, piña y salsa endiablada',p:'3.75'},{n:'Dorados',d:'Carne molida, guacamole y frijoles',p:'3.75'},{n:'Pollo',d:'Cebolla, cilantro y salsa endiablada',p:'3.75'},{n:'Con queso',d:'Cualquier taco',p:'4.5'}].map(it).join('')}</div></section>
 <section class="pb" id="pb"><span class="bcv">Precios en dólares · Tasa BCV</span>${G.map(g=>`<div class="grp">${g.k||g.pg?`<span class="k">${e2(g.k)}${g.k&&g.pg?' · ':''}${g.pg}</span>`:''}<h2${g.id==='dia'?' style="font-size:84px"':''}>${e2(g.t)}</h2>${g.items.map(it).join('')}</div>`).join('')}</section>
-<section class="pc">${shots.map(x=>`<div class="shot">${x.img.startsWith('v:')?`<video src="img/v-${x.img.slice(2)}.mp4" muted loop playsinline preload="auto"></video>`:`<img src="img/c-${x.img}.jpg" alt="">`}<div class="cap"><b>${e2(x.n)}</b>${x.p?`<span class="price">${money(x.p)}</span>`:''}</div></div>`).join('')}</section>
+<section class="pc">${shots.map(x=>`<div class="shot">${x.img.startsWith('v:')?`<video data-src="img/v-${x.img.slice(2)}.mp4" poster="img/p-${x.img.slice(2)}.jpg" muted loop playsinline preload="none"></video>`:`<img src="img/c-${x.img}.jpg" alt="">`}<div class="cap"><b>${e2(x.n)}</b>${x.p?`<span class="price">${money(x.p)}</span>`:''}</div></div>`).join('')}</section>
 <footer class="tvfoot"><span class="logo">CUATE</span><span>Comida mexicana · Maracaibo</span><span class="sp"></span><span>Precios en dólares a tasa BCV</span></footer>`;
 const grps=[...stage.querySelectorAll('.grp')],shEls=[...stage.querySelectorAll('.shot')],pb=$('#pb');
 let gi=-1,t0=0,tmr=null,t1=null;
 function showG(n){gi=(n+G.length)%G.length;grps.forEach((g,i)=>g.classList.toggle('on',i===gi));
  const mine=shots.map((x,i)=>x.id===G[gi].id?i:-1).filter(i=>i>=0);let j=G[gi].pg&&G[gi].pg[0]!=='1'?1:0;
- const pic=()=>{shEls.forEach((e,i)=>{const on=i===mine[j%mine.length];e.classList.toggle('on',on);const v=e.querySelector('video');if(v){if(on){v.currentTime=0;v.play().catch(()=>{})}else v.pause()}});j++};
+ const pic=()=>{shEls.forEach((e,i)=>{const on=i===mine[j%mine.length];e.classList.toggle('on',on);const v=e.querySelector('video');if(!v)return;
+  if(on){if(!v.getAttribute('src')){v.src=v.dataset.src;v.load()}v.play().catch(()=>{})}
+  else if(v.getAttribute('src')){v.pause();setTimeout(()=>{if(!e.classList.contains('on')){v.removeAttribute('src');v.load()}},1700)}});j++};
  pic();clearInterval(t1);if(mine.length>1)t1=setInterval(pic,SEG/2)}
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s})`}
 function route(){const tv=location.hash==='#tv';document.body.classList.toggle('tv',tv);clearInterval(tmr);clearInterval(t1);if(tv){fit();showG(0);tmr=setInterval(()=>showG(gi+1),SEG)}}
