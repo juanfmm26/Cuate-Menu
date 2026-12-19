@@ -219,7 +219,7 @@ const M=[
   {n:'Bowls',d:'Arroz, frijoles rojos, pico de gallo, queso mozzarella, guacamole, nata y totopos',p:'12',img:'bowls',tag:'Sin tortilla',o:['Birria','Pollo','Pollo crispy']},
   {n:'Pizza birria',d:'Con consomé de birria para acompañar',p:'20',img:'pizza-birria',tag:'Birria'},
   {n:'Ramen',d:'Ramen de carne con caldo de birria y queso mozzarella con vegetales',p:'9',img:'ramen',tag:'Caldo de birria'},
-  {n:'Chimichangas',d:'Tortillas de trigo fritas con arroz, guacamole, frijoles rojos, mix de cebolla y cilantro, queso y la proteína de su elección',p:'12'},
+  {n:'Chimichangas',d:'Tortillas de trigo fritas con arroz, guacamole, frijoles rojos, mix de cebolla y cilantro, queso y la proteína de su elección',p:'12',img:'chimichangas'},
   {n:'Fajitas para 1',d:'3 tortillas de trigo con pollo o carne salteados con vegetales + guacamole, nata y queso',p:'15',img:'fajitas-1'},
   {n:'Fajitas para 2',d:'6 tortillas de trigo con pollo o carne salteados con vegetales + guacamole, nata y queso',p:'27',img:'fajitas-2'}]},
  {id:'tortilla',t:'TORTILLA Y QUESO',lead:'',items:[
@@ -314,7 +314,7 @@ const TVD={'Promo 1':'3 tacos birria o pollo + refresco','Promo 2':'6 tacos birr
 'Burritos':'Birria, pollo o pollo crispy','Bowls':'Arroz, frijoles, guacamole y nata','Pizza birria':'Con consomé para acompañar','Ramen':'Caldo de birria, mozzarella y vegetales','Chimichangas':'Burrito frito, proteína a elección','Fajitas para 1':'3 tortillas, pollo o carne','Fajitas para 2':'6 tortillas, pollo o carne',
 'Nachos':'Chili, cheddar y pico de gallo','Dorilocos':'O tostilocos, con nata y cheddar','Totopos':'Guacamole, pico de gallo y queso','Nuggets':'Nuggets de pollo tradicionales','Mini-quesadillas':'Servicio de 4, rellenas','Elote':'Nata, queso madurado y Tajín','Papas chiquitas':'Tradicionales o con paprika','Papas medianas':'Tradicionales o con paprika','Papas grandes':'Tradicionales o con paprika',
 'Chilaquiles':'Salsa roja de la casa y proteína','Flautas':'Ahogadas en guacamole y nata','Quesadillas rellenas':'Mozzarella, proteína y guacamole','Quesadillas':'Mozzarella fundido y guacamole'};
-const PH={dia:PROMO_HOY?[['dia-'+HOY,PROMO_HOY.n,PROMO_HOY.p||PROMO_HOY.tag]]:[['dia-2','Martes · 3x2',''],['dia-3','Miércoles','8'],['dia-4','Jueves','25']],promos:[['v:promos','Promo 2','19.50'],['v:consome','Promo 1','10.50']],tostadas:[['tost1','Tostadas para 2','15'],['tost2','Tostadas para 4','30']],grandes:[['v:burrito','Burritos','12'],['v:fajitas','Fajitas para 1','15'],['gr2','Pizza birria','20']],picar:[['v:dorilocos','Dorilocos','7.5'],['pic2','Nachos','9'],['v:elote','Elote','4.5'],['pap1','Nuggets','6']],tortilla:[['tor1','Chilaquiles','8.5'],['v:quesadilla','Quesadillas rellenas','6'],['tor2','Flautas','7.5']],bebidas:[['bebidas','Bebidas','']],salsas:[['salsas','Salsas','']]};
+const PH={dia:PROMO_HOY?[['dia-'+HOY,PROMO_HOY.n,PROMO_HOY.p||PROMO_HOY.tag]]:[['dia-2','Martes · 3x2',''],['dia-3','Miércoles','8'],['dia-4','Jueves','25']],promos:[['v:promos','Promo 2','19.50'],['v:consome','Promo 1','10.50']],tostadas:[['tost1','Tostadas para 2','15'],['tost2','Tostadas para 4','30']],grandes:[['v:burrito','Burritos','12'],['v:chimichangas','Chimichangas','12'],['v:fajitas','Fajitas para 1','15'],['gr2','Pizza birria','20']],picar:[['v:dorilocos','Dorilocos','7.5'],['pic2','Nachos','9'],['v:elote','Elote','4.5'],['pap1','Nuggets','6']],tortilla:[['tor1','Chilaquiles','8.5'],['v:quesadilla','Quesadillas rellenas','6'],['tor2','Flautas','7.5']],bebidas:[['bebidas','Bebidas','']],salsas:[['salsas','Salsas','']]};
 const LEAD={salsas:'Sin costo'};
 const cats=M.filter(c=>c.id!=='tacos').map(c=>({id:c.id,t:c.t,k:LEAD[c.id]||'',items:c.items.map(i=>({n:i.n,d:TVD[i.n]||'',p:i.p}))}))
  .concat([{id:'salsas',t:'SALSAS',k:'Sin costo',items:SALSAS.map(n=>({n,d:'',p:''})).concat([{n:'Adicionales',d:ADIC.join(' · '),p:''}])}]);
@@ -335,7 +335,7 @@ function showG(n){gi=(n+G.length)%G.length;grps.forEach((g,i)=>g.classList.toggl
   if(on){if(!v.getAttribute('src')){v.src=v.dataset.src;v.load()}v.play().catch(()=>{})}
   else if(v.getAttribute('src')){v.pause();setTimeout(()=>{if(!e.classList.contains('on')){v.removeAttribute('src');v.load()}},1700)}});j++};
  pic();clearInterval(t1);if(mine.length>1)t1=setInterval(pic,SEG/mine.length)}
-const AV=[['a-birria','Tacos de birria'],['a-pastor','Tacos al pastor'],['a-dorados','Tacos dorados'],['a-pollo','Tacos de pollo']];let ai=0,at=null;
+const AV=[['a-birria','Tacos de birria'],['a-pastor','Tacos al pastor'],['a-pollo','Tacos de pollo']];let ai=0,at=null;
 function nextA(){ai=(ai+1)%AV.length;const v=$('#av');v.poster='img/p-'+AV[ai][0]+'.jpg';v.src='img/v-'+AV[ai][0]+'.mp4';v.play().catch(()=>{});$('#ast').textContent=AV[ai][1]}
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s})`}
 function route(){const tv=location.hash==='#tv';document.body.classList.toggle('tv',tv);clearInterval(tmr);clearInterval(t1);if(tv){fit();showG(0);tmr=setInterval(()=>showG(gi+1),SEG);clearInterval(at);at=setInterval(nextA,12000)}else clearInterval(at)}
