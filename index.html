@@ -21,6 +21,13 @@ h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.02;text-wra
 .price{font-family:var(--b);font-weight:700;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- Google Analytics: solo en el celular; el modo TV (#tv) no se mide -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+window.CUATE_TV=location.hash==='#tv';
+window.track=function(n,p){if(!window.CUATE_TV&&location.hash!=='#tv')gtag('event',n,p||{})};
+if(!window.CUATE_TV){gtag('js',new Date());gtag('config','G-CVFVL8QPRV');const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-CVFVL8QPRV';document.head.appendChild(g)}
+</script>
 </head>
 <body>
 
@@ -148,7 +155,7 @@ footer p{margin:8px 0 0;font-size:14px;opacity:.85}
 .tvlink{color:var(--cr);display:inline-block;padding:12px 4px;min-height:44px}
 footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:var(--br);-webkit-mask:var(--torn);mask:var(--torn)}
 </style>
-<footer><div class="logo">CUATE</div><p>Precios en dólares, referencia tasa BCV. Salsas sin costo adicional.</p><p><a class="tvlink" href="#tv">Abrir modo TV</a></p></footer>
+<footer><div class="logo">CUATE</div><p>Precios en dólares, referencia tasa BCV. Salsas sin costo adicional.</p><p><a class="tvlink" href="#tv" onclick="window.CUATE_TV=true">Abrir modo TV</a></p></footer>
 
 <style>
 #tv{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;cursor:none}
@@ -270,6 +277,9 @@ $('#menu').innerHTML=M.map(c=>{
  document.getElementById('promos').insertAdjacentHTML('afterend',dsec);
  document.querySelector('#chips a[href="#promos"]').insertAdjacentHTML('afterend','<a href="#dia">Promos del día</a>');
 }
+document.getElementById('chips').addEventListener('click',e=>{const a=e.target.closest('a');if(a)track('categoria_toque',{categoria:a.textContent.trim()})});
+{const seen=new Set();const vo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&!seen.has(e.target.id)){seen.add(e.target.id);const h=e.target.querySelector('h2');track('seccion_vista',{seccion:h?h.textContent.trim():e.target.id})}},{threshold:0.35});document.querySelectorAll('.sec[id]').forEach(x=>vo.observe(x))}
+{const po=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const h=e.target.querySelector('h3');if(h)track('plato_visto',{plato:h.textContent.trim()});po.unobserve(e.target)}},{threshold:0.6});document.querySelectorAll('.card').forEach(x=>po.observe(x))}
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('#chips a').forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})})}},{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('.sec').forEach(s=>io.observe(s));
 /* revelado al hacer scroll: el contenido ya es visible; solo se oculta lo que está fuera de pantalla y JS funciona */
@@ -297,11 +307,11 @@ function popHoy(){
  d.innerHTML=`<button class="x" aria-label="Cerrar">×</button><img src="img/${x.img}.jpg" alt=""><div class="pb2"><span class="k2">Solo hoy, ${esc(x.dia.toLowerCase())}</span><h2 id="popt">${e2(x.n)}</h2><p>${esc(x.d)}</p><div class="row2"><span class="price">${x.p?'$'+x.p:esc(x.tag)}${x.antes?`<span class="antes">$${x.antes}</span>`:''}</span><button class="go">Ver promos</button></div></div>`;
  document.body.appendChild(d);
  const close=()=>d.close();
- d.querySelector('.x').onclick=close;
- d.querySelector('.go').onclick=()=>{close();document.getElementById('dia').scrollIntoView()};
+ d.querySelector('.x').onclick=()=>{track('popup_cerrar',{promo:x.n});close()};
+ d.querySelector('.go').onclick=()=>{track('popup_ver_promos',{promo:x.n});close();document.getElementById('dia').scrollIntoView()};
  d.addEventListener('click',e=>{if(e.target===d)close()});
  d.addEventListener('close',()=>d.remove());
- setTimeout(()=>{if(d.isConnected&&typeof d.showModal==='function')d.showModal()},1400);
+ setTimeout(()=>{if(d.isConnected&&typeof d.showModal==='function'){d.showModal();track('popup_mostrado',{promo:x.n})}},1400);
 }
 popHoy();
 /* TV: tablero de 3 paneles; los videos del panel derecho se cargan solo al mostrarse y se liberan al ocultarse (los TV tienen pocos decodificadores de video); el de tacos queda fijo, la lista cambia cada 20 s y la foto cada 10 s */
