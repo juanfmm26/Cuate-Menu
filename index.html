@@ -151,10 +151,19 @@ dialog.pop::backdrop{background:rgba(40,28,20,.55)}
 <style>
 footer{background:var(--br);color:var(--cr);padding:40px max(5vw,16px) 28px;margin-top:72px;text-align:center}
 footer .logo{font-size:56px}
+/* reseñas */
+.rsb{text-align:center;margin:22px 0 0}
+.rsbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--co);color:#fff;font-weight:700;text-decoration:none}
+.rsbtn:focus-visible{outline:3px solid var(--br);outline-offset:3px}
+.rtoast{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--br);color:var(--cr);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;max-width:520px;margin:0 auto}
+.rtoast a{flex:none;color:#fff;background:var(--co);border-radius:999px;padding:10px 16px;font-weight:700;text-decoration:none}
+.rtoast button{flex:none;background:none;border:0;color:var(--cr);font-size:22px;width:44px;height:44px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.rtoast{animation:popin .5s cubic-bezier(.22,1,.36,1)}}
 footer p{margin:8px 0 0;font-size:14px;opacity:.85}
 .tvlink{color:var(--cr);display:inline-block;padding:12px 4px;min-height:44px}
 footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:var(--br);-webkit-mask:var(--torn);mask:var(--torn)}
 </style>
+<section class="sec rs" id="resena" hidden><h2>QUE TAL TODO</h2><p class="lead">Tu opinión nos ayuda a crecer</p><p class="rsb"><a class="rsbtn" target="_blank" rel="noopener">Déjanos una reseña en Google</a></p></section>
 <footer><div class="logo">CUATE</div><p>Precios en dólares, referencia tasa BCV. Salsas sin costo adicional.</p><p><a class="tvlink" href="#tv" onclick="window.CUATE_TV=true">Abrir modo TV</a></p></footer>
 
 <style>
@@ -194,6 +203,10 @@ body.tv{overflow:hidden}body.tv #tv{display:flex}
 .tvfoot{grid-column:1/-1;background:var(--br);color:var(--cr);display:flex;align-items:center;gap:30px;padding:0 44px;font-size:26px}
 .tvfoot .logo{font-size:48px}
 .tvfoot .sp{flex:1}
+#tick.hot{font-weight:700;color:var(--mo)}
+.qrbox{margin-top:26px;display:flex;gap:30px;align-items:center}
+.qrbox .qr{flex:none;background:#fff;padding:16px;border-radius:16px;line-height:0}
+.qrbox p{margin:0;font-size:30px;line-height:1.3;max-width:15ch;color:#fff}
 .tvx{position:fixed;top:12px;right:12px;z-index:60;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(0,0,0,.55);color:#fff;font:700 14px var(--b);opacity:0;transition:opacity .3s;cursor:pointer;text-decoration:none;display:none;align-items:center}
 body.tv .tvx{display:inline-flex}
 body.tv.mv .tvx{opacity:1}body.tv.mv #tv{cursor:default}
@@ -253,6 +266,10 @@ const DIAS=[
  {dow:3,dia:'Miércoles',n:'Burrito Jr. + bebida',d:'Burrito Jr. acompañado de una bebida',p:'8',img:'burritos'},
  {dow:4,dia:'Jueves',n:'Tostadas para 4',d:'12 tostadas con carne molida, guacamole, frijoles, pico de gallo y queso mozzarella',p:'25',antes:'30',img:'tostadas'}];
 const HOY=new Date().getDay(),PROMO_HOY=DIAS.find(x=>x.dow===HOY);
+/* horario del local (hora del equipo) y enlace de reseñas de Google; si RESENA está vacío, no se muestra nada de reseñas */
+const ABRE=16,CIERRA=23;
+const RESENA='';
+function faltaCierre(){const n=new Date(),m=(CIERRA*60)-(n.getHours()*60+n.getMinutes());if(n.getHours()<ABRE||m<=0)return null;const h=Math.floor(m/60),mm=m%60;return ((h?h+' h ':'')+(mm?mm+' min':'')).trim()||'minutos'}
 const SALSAS=['Valentina','Roja (picante)','Guacamole'];
 const ADIC=['Cebolla encurtida','Queso','Guacamole','Pico de gallo','Nata','Servicio de tostadas'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -314,6 +331,16 @@ function popHoy(){
  setTimeout(()=>{if(d.isConnected&&typeof d.showModal==='function'){d.showModal();track('popup_mostrado',{promo:x.n})}},1400);
 }
 popHoy();
+/* reseñas: botón al final y un aviso suave a los 20 min con la página abierta (una vez por día) */
+if(RESENA&&location.hash!=='#tv'){
+ const sec=document.getElementById('resena');sec.hidden=false;const b=sec.querySelector('.rsbtn');b.href=RESENA;b.onclick=()=>track('resena_toque',{desde:'seccion'});
+ const key='cuate-rs-'+new Date().toDateString();let done=false;try{done=!!localStorage.getItem(key)}catch(e){}
+ if(!done)setTimeout(()=>{if(location.hash==='#tv')return;try{localStorage.setItem(key,'1')}catch(e){}
+  const t=document.createElement('div');t.className='rtoast';t.setAttribute('role','status');
+  t.innerHTML='<span style="flex:1">¿Qué tal todo? Nos ayuda mucho tu reseña.</span><a target="_blank" rel="noopener">Opinar</a><button aria-label="Cerrar">×</button>';
+  t.querySelector('a').href=RESENA;t.querySelector('a').onclick=()=>{track('resena_toque',{desde:'aviso'});t.remove()};
+  t.querySelector('button').onclick=()=>t.remove();document.body.appendChild(t);track('resena_aviso_mostrado')},20*60*1000);
+}
 /* TV: tablero de 3 paneles; los videos del panel derecho se cargan solo al mostrarse y se liberan al ocultarse (los TV tienen pocos decodificadores de video); el de tacos queda fijo, la lista cambia cada 20 s y la foto cada 10 s */
 const SEG=20000;
 const C=id=>M.find(c=>c.id===id);
@@ -328,17 +355,24 @@ const PH={dia:PROMO_HOY?[['dia-'+HOY,PROMO_HOY.n,PROMO_HOY.p||PROMO_HOY.tag]]:[[
 const LEAD={salsas:'Sin costo'};
 const cats=M.filter(c=>c.id!=='tacos').map(c=>({id:c.id,t:c.t,k:LEAD[c.id]||'',items:c.items.map(i=>({n:i.n,d:TVD[i.n]||'',p:i.p}))}))
  .concat([{id:'salsas',t:'SALSAS',k:'Sin costo',items:SALSAS.map(n=>({n,d:'',p:''})).concat([{n:'Adicionales',d:ADIC.join(' · '),p:''}])}]);
-const G=[];{const pg={id:'dia',t:PROMO_HOY?'HOY '+PROMO_HOY.dia.toUpperCase():'PROMOS DEL DIA',k:PROMO_HOY?'Promo del día':'Martes, miércoles y jueves',items:DIAS.map(x=>({n:x.n,d:(x.dow===HOY?'HOY · ':'')+x.dia+(x.antes?' · antes $'+x.antes:''),p:x.p||x.tag})),pg:'',ph:PH.dia};G.push(pg)}
+const G=[];{const pg={id:'dia',t:PROMO_HOY?'HOY '+PROMO_HOY.dia.toUpperCase():'PROMOS DEL DIA',k:PROMO_HOY?'Promo del día<span class="cd"></span>':'Martes, miércoles y jueves',items:DIAS.map(x=>({n:x.n,d:(x.dow===HOY?'HOY · ':'')+x.dia+(x.antes?' · antes $'+x.antes:''),p:x.p||x.tag})),pg:'',ph:PH.dia};G.push(pg)}
 cats.forEach(c=>{const per=c.items.some(i=>i.d)?6:10;const n=Math.ceil(c.items.length/per);const sz=Math.ceil(c.items.length/n);for(let k=0;k<n;k++)G.push({...c,items:c.items.slice(k*sz,k*sz+sz),pg:n>1?`${k+1} de ${n}`:'',ph:PH[c.id]||[]})});
+if(RESENA){PH.resena=[['mesa','Gracias por venir','']];G.push({id:'resena',t:'QUE TAL TODO',k:'',items:[],pg:'',ph:PH.resena,qr:1})}
+/* los días con promo, la pantalla de la promo vuelve cada 3 categorías */
+if(PROMO_HOY){const base=G.slice(1),out=[G[0]];base.forEach((g,i)=>{out.push(g);if((i+1)%3===0&&i<base.length-1)out.push(G[0])});G.length=0;G.push(...out)}
 const stage=$('#stage');
 const shots=Object.entries(PH).flatMap(([id,arr])=>arr.map(x=>({id,img:x[0],n:x[1],p:x[2]})));
 stage.innerHTML=`<section class="pa"><div class="ph"><video id="av" src="img/v-a-birria.mp4" poster="img/p-a-birria.jpg" autoplay muted loop playsinline preload="auto"></video><span class="stamp" id="ast">Tacos de birria</span></div><div class="lst"><h2>TACOS</h2><div class="sub">$3.75 cada uno</div>${[{n:'Birria',d:'Res adobada con chiles mexicanos',p:'3.75'},{n:'Pastor',d:'Cerdo adobado, piña y salsa endiablada',p:'3.75'},{n:'Dorados',d:'Carne molida, guacamole y frijoles',p:'3.75'},{n:'Pollo',d:'Cebolla, cilantro y salsa endiablada',p:'3.75'},{n:'Con queso',d:'Cualquier taco',p:'4.5'}].map(it).join('')}</div></section>
-<section class="pb" id="pb"><span class="bcv">Precios en dólares · Tasa BCV</span>${G.map(g=>`<div class="grp">${g.k||g.pg?`<span class="k">${e2(g.k)}${g.k&&g.pg?' · ':''}${g.pg}</span>`:''}<h2${g.id==='dia'?' style="font-size:84px"':''}>${e2(g.t)}</h2>${g.items.map(it).join('')}</div>`).join('')}</section>
+<section class="pb" id="pb"><span class="bcv">Precios en dólares · Tasa BCV</span>${G.map(g=>`<div class="grp">${g.k||g.pg?`<span class="k">${g.id==='dia'?g.k:e2(g.k)}${g.k&&g.pg?' · ':''}${g.pg}</span>`:''}<h2${g.id==='dia'?' style="font-size:84px"':''}>${e2(g.t)}</h2>${g.items.map(it).join('')}${g.qr?'<div class="qrbox"><div class="qr"><img src="img/qr-resena.png" width="240" height="240" alt=""></div><p>Escanea y déjanos tu reseña en Google</p></div>':''}</div>`).join('')}</section>
 <section class="pc">${shots.map(x=>`<div class="shot">${x.img.startsWith('v:')?`<video data-src="img/v-${x.img.slice(2)}.mp4" poster="img/p-${x.img.slice(2)}.jpg" muted loop playsinline preload="none"></video>`:`<img src="img/c-${x.img}.jpg" alt="">`}<div class="cap"><b>${e2(x.n)}</b>${x.p?`<span class="price">${money(x.p)}</span>`:''}</div></div>`).join('')}</section>
-<footer class="tvfoot"><span class="logo">CUATE</span><span>Comida mexicana · Maracaibo</span><span class="sp"></span><span>Precios en dólares a tasa BCV</span></footer>`;
+<footer class="tvfoot"><span class="logo">CUATE</span><span id="tick">Comida mexicana · Maracaibo</span><span class="sp"></span><span>Precios en dólares a tasa BCV</span></footer>`;
 const grps=[...stage.querySelectorAll('.grp')],shEls=[...stage.querySelectorAll('.shot')],pb=$('#pb');
 let gi=-1,t0=0,tmr=null,t1=null;
-function showG(n){gi=(n+G.length)%G.length;grps.forEach((g,i)=>g.classList.toggle('on',i===gi));
+function reloj(){if(!PROMO_HOY)return;const f=faltaCierre(),h=new Date().getHours();
+ document.querySelectorAll('#stage .cd').forEach(e=>e.textContent=f?' · termina en '+f:'');
+ $('#tick').classList.add('hot');$('#tick').textContent=h<ABRE?'Hoy '+PROMO_HOY.dia.toLowerCase()+': '+na(PROMO_HOY.n)+' desde las '+(ABRE-12)+' pm':f?'Solo hoy: '+na(PROMO_HOY.n)+(PROMO_HOY.p?' $'+PROMO_HOY.p:'')+' · termina en '+f:'Comida mexicana · Maracaibo'}
+setInterval(reloj,30000);
+function showG(n){reloj();gi=(n+G.length)%G.length;grps.forEach((g,i)=>g.classList.toggle('on',i===gi));
  const all=shots.map((x,i)=>x.id===G[gi].id?i:-1).filter(i=>i>=0);const pgN=G[gi].pg?+G[gi].pg.split(' de ')[1]:1,pgI=G[gi].pg?+G[gi].pg[0]-1:0;
  const per=Math.max(1,Math.min(3,Math.ceil(all.length/pgN))),mine=all.length>per?all.slice(pgI*per,pgI*per+per):all;let j=0;if(!mine.length)mine.push(...all);
  const pic=()=>{shEls.forEach((e,i)=>{const on=i===mine[j%mine.length];e.classList.toggle('on',on);const v=e.querySelector('video');if(!v)return;
