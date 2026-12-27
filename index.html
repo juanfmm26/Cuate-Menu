@@ -267,7 +267,7 @@ const DIAS=[
  {dow:4,dia:'Jueves',n:'Tostadas para 4',d:'12 tostadas con carne molida, guacamole, frijoles, pico de gallo y queso mozzarella',p:'25',antes:'30',img:'tostadas'}];
 const HOY=new Date().getDay(),PROMO_HOY=DIAS.find(x=>x.dow===HOY);
 /* horario del local (hora del equipo) y enlace de reseñas de Google; si RESENA está vacío, no se muestra nada de reseñas */
-const ABRE=16,CIERRA=23;
+const ABRE=16,CIERRA=[5,6,0].includes(new Date().getDay())?24:23; /* vie, sáb y dom hasta las 12 am */
 const RESENA='';
 function faltaCierre(){const n=new Date(),m=(CIERRA*60)-(n.getHours()*60+n.getMinutes());if(n.getHours()<ABRE||m<=0)return null;const h=Math.floor(m/60),mm=m%60;return ((h?h+' h ':'')+(mm?mm+' min':'')).trim()||'minutos'}
 const SALSAS=['Valentina','Roja (picante)','Guacamole'];
