@@ -1,0 +1,20 @@
+name: Tasa BCV
+on:
+  schedule:
+    # hora de Venezuela (UTC-4): 7:10 am, 4:10 pm, 6:10 pm y 8:10 pm
+    - cron: '10 11,20,22 * * *'
+    - cron: '10 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tasa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/tasa.py
+      - run: |
+          git config user.name "tasa-bcv"
+          git config user.email "actions@users.noreply.github.com"
+          git add tasa.json
+          git diff --cached --quiet || (git commit -m "Tasa BCV $(date -u +%F)" && git push)

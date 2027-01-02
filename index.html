@@ -147,6 +147,15 @@ dialog.pop::backdrop{background:rgba(40,28,20,.55)}
 @keyframes fadein{from{opacity:0}}
 </style>
 <style>
+/* bolívares */
+.bs{display:block;font-family:var(--b);font-size:13px;font-weight:700;color:#6a5a4f;letter-spacing:0;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
+.row .price{text-align:right}
+.plist .bs{color:#fff}
+.card .ft .price{display:inline-block}
+.pop .price .bs{font-size:14px}
+.dia .price .bs{margin-top:4px}
+.top .tf{opacity:.75}
+.tot .bs{text-align:right;font-size:15px;color:var(--br)}
 /* pedidos por WhatsApp */
 .row p{grid-column:1}
 .row .ctl{grid-column:2;grid-row:2;justify-self:end;align-self:end}
@@ -385,6 +394,23 @@ if(!calm&&'IntersectionObserver' in window){
 
 
 
+/* precios en bolívares con la tasa BCV del día (tasa.json la actualiza GitHub cada día desde bcv.org.ve) */
+let TASA=null,TASAF='';
+const nbs=v=>v.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const bsf=v=>'Bs '+nbs(v*TASA);
+function pintaBs(){if(!TASA)return;
+ document.querySelectorAll('#menu .price,dialog.pop .price').forEach(el=>{const m=el.textContent.match(/^\$(\d+(?:\.\d+)?)/);if(!m)return;let s=el.querySelector('.bs');if(!s){s=document.createElement('small');s.className='bs';el.appendChild(s)}s.textContent=bsf(+m[1])});
+ const t=`Tasa BCV: <b>Bs ${nbs(TASA)}</b> por dólar`;
+ const tp=document.querySelector('.top');if(tp)tp.innerHTML=`Precios en dólares · ${t}${TASAF?` <span class="tf">(${TASAF})</span>`:''}`;
+ const tv=document.getElementById('tvtasa');if(tv)tv.innerHTML=`Precios en dólares · ${t}`;
+ document.dispatchEvent(new Event('tasa'))}
+window.pintaBs=pintaBs;
+function usaTasa(j){if(!j||!(j.usd>0))return;const hoy=new Date(),ymd=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+String(hoy.getDate()).padStart(2,'0');
+ const v=(j.fecha>ymd&&j.anterior&&j.anterior.usd>0)?j.anterior:j;TASA=+v.usd;const f=(v.fecha||'').split('-');TASAF=f.length===3?`${f[2]}/${f[1]}`:'';setTimeout(pintaBs,0)}
+try{usaTasa(JSON.parse(localStorage.getItem('cuate-tasa')||'null'))}catch(e){}
+function traeTasa(){fetch('tasa.json?h='+Math.floor(Date.now()/36e5),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.usd>0){try{localStorage.setItem('cuate-tasa',JSON.stringify(j))}catch(e){}usaTasa(j)}}).catch(()=>{})}
+traeTasa();setInterval(traeTasa,3*36e5);
+
 /* pop-up de la promo del día: una vez por día y nunca en modo TV */
 function popHoy(){
  if(!PROMO_HOY||location.hash==='#tv')return;
@@ -392,7 +418,7 @@ function popHoy(){
  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){}
  const x=PROMO_HOY,d=document.createElement('dialog');d.className='pop';d.setAttribute('aria-labelledby','popt');
  d.innerHTML=`<button class="x" aria-label="Cerrar">×</button><img src="img/${x.img}.jpg" alt=""><div class="pb2"><span class="k2">Solo hoy, ${esc(x.dia.toLowerCase())}</span><h2 id="popt">${e2(x.n)}</h2><p>${esc(x.d)}</p><div class="row2"><span class="price">${x.p?'$'+x.p:esc(x.tag)}${x.antes?`<span class="antes">$${x.antes}</span>`:''}</span><button class="go">Ver promos</button></div></div>`;
- document.body.appendChild(d);
+ document.body.appendChild(d);pintaBs();
  const close=()=>d.close();
  d.querySelector('.x').onclick=()=>{track('popup_cerrar',{promo:x.n});close()};
  d.querySelector('.go').onclick=()=>{track('popup_ver_promos',{promo:x.n});close();document.getElementById('dia').scrollIntoView()};
@@ -420,7 +446,7 @@ const say=t=>{const l=$('#olive');l.textContent='';setTimeout(()=>l.textContent=
 document.body.insertAdjacentHTML('beforeend',`<div class="ob" id="ob" hidden><button type="button" aria-haspopup="dialog"><span class="obn"></span><span>Ver pedido</span><span class="obt"></span></button></div><p class="sr" aria-live="polite" id="olive"></p><dialog class="sheet" id="pk" aria-labelledby="pkt"></dialog><dialog class="sheet" id="cart" aria-labelledby="cat">
 <div class="sh"><h2 id="cat">TU PEDIDO</h2><button type="button" class="sx" data-x aria-label="Cerrar">×</button></div>
 <div class="sb"><div id="cl"></div>
-<div class="tot"><span>Total</span><span class="price" id="ctot"></span></div>
+<div class="tot"><span>Total</span><span><span class="price" id="ctot"></span><small class="bs" id="ctotbs"></small></span></div>
 <p class="nt">Precios a tasa BCV. El delivery se cobra aparte según la zona y te confirmamos el total por WhatsApp.</p>
 <p class="nt cl" id="chora" hidden>Ahora estamos cerrados. Abrimos a las 4 pm; envíanos tu pedido y te respondemos apenas abramos.</p>
 <form class="fm" id="cf" novalidate>
@@ -450,12 +476,12 @@ function openPk(k){pkK=k;const it=IT[k],papas=it.o.includes('Tradicionales');
 pk.addEventListener('click',e=>{if(e.target===pk||e.target.closest('[data-x]'))return pk.close();const b=e.target.closest('[data-o] button');if(!b||b.disabled)return;const w=b.parentNode,o=w.dataset.o;add(pkK,o,b.dataset.a==='+'?1:-1);const q=(C[pkK+'|'+o]||{}).q||0;w.querySelector('output').textContent=q;const m=w.querySelector('[data-a="-"]');m.disabled=!q;if(!q&&b===m)w.querySelector('[data-a="+"]').focus();say(`${q} ${o}`)});
 pk.addEventListener('close',()=>{const b=document.querySelector(`.ctl[data-k="${pkK}"] button`);if(b)b.focus({preventScroll:true})});
 /* resumen del pedido */
-function lines(){const L=Object.entries(C);$('#cl').innerHTML=L.map(([key,v])=>{const it=IT[v.k],nm=esc(it.n+(v.o?' '+v.o:''));return `<div class="li"><div><b>${e2(it.n)}</b>${v.o?`<small>${esc(v.o)}</small>`:''}<small>${money(it.p)} c/u</small></div><span class="ctl2" data-key="${esc(key)}"><button type="button" class="sq" data-a="-" aria-label="Quitar un ${nm}">−</button><output>${v.q}</output><button type="button" class="sq" data-a="+" aria-label="Agregar otro ${nm}">+</button></span></div>`}).join('');$('#ctot').textContent=money(total())}
+function lines(){const L=Object.entries(C);$('#cl').innerHTML=L.map(([key,v])=>{const it=IT[v.k],nm=esc(it.n+(v.o?' '+v.o:''));return `<div class="li"><div><b>${e2(it.n)}</b>${v.o?`<small>${esc(v.o)}</small>`:''}<small>${money(it.p)} c/u</small></div><span class="ctl2" data-key="${esc(key)}"><button type="button" class="sq" data-a="-" aria-label="Quitar un ${nm}">−</button><output>${v.q}</output><button type="button" class="sq" data-a="+" aria-label="Agregar otro ${nm}">+</button></span></div>`}).join('');($('#ctot').textContent=money(total()),$('#ctotbs').textContent=TASA?bsf(total()):'')}
 ob.querySelector('button').onclick=()=>{lines();$('#chora').hidden=!!faltaCierre();cart.showModal();track('pedido_abierto',{platos:count(),total:+total().toFixed(2)})};
 cart.addEventListener('click',e=>{if(e.target===cart||e.target.closest('[data-x]'))return cart.close();const b=e.target.closest('[data-key] button');if(!b)return;const w=b.parentNode,v=C[w.dataset.key];if(!v)return;add(v.k,v.o,b.dataset.a==='+'?1:-1);
  if(!count())return cart.close();
  const nv=C[w.dataset.key];if(nv){w.querySelector('output').textContent=nv.q;say(`${nv.q} ${IT[v.k].n}`)}else{const row=w.closest('.li'),nx=(row.nextElementSibling||row.previousElementSibling);row.remove();say(`Quitaste ${IT[v.k].n}`);(nx?nx.querySelector('button'):cart.querySelector('.sx')).focus()}
- $('#ctot').textContent=money(total())});
+ ($('#ctot').textContent=money(total()),$('#ctotbs').textContent=TASA?bsf(total()):'')});
 /* datos del cliente: se recuerdan en este teléfono para la próxima vez */
 let F={};try{F=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){}
 const fld=n=>cf.elements[n];
@@ -465,7 +491,7 @@ const dirOn=()=>{const d=(cf.querySelector('[name=tipo]:checked')||{}).value==='
 cf.addEventListener('input',e=>{const t=e.target;if(t.name==='tipo'){dirOn();$('#e-tipo').hidden=true}if(t.getAttribute('aria-invalid')==='true'&&t.value.trim()){t.removeAttribute('aria-invalid');const er=$('#e-'+t.name);if(er)er.hidden=true}
  F={tipo:(cf.querySelector('[name=tipo]:checked')||{}).value||'',nom:fld('nom').value,dir:fld('dir').value,pago:fld('pago').value};try{localStorage.setItem(FK,JSON.stringify(F))}catch(e){}});
 function msg(d){const L=Object.values(C).map(v=>{const it=IT[v.k];return `${v.q} × ${it.n}${v.o?' ('+v.o+')':''} — ${money(it.p*v.q)}`});
- return ['Hola Cuate, quiero hacer un pedido:','',...L,'',`Total: ${money(total())} (tasa BCV)`,'',`${d.tipo} · ${d.nom}`,d.tipo==='Delivery'?`Dirección: ${d.dir}`:null,d.pic?`Picante adicional: ${d.pic}`:null,d.pago?`Pago: ${d.pago}`:null,d.nota?`Nota: ${d.nota}`:null].filter(x=>x!==null).join('\n')}
+ return ['Hola Cuate, quiero hacer un pedido:','',...L,'',TASA?`Total: ${money(total())} · ${bsf(total())} (tasa BCV Bs ${nbs(TASA)})`:`Total: ${money(total())} (tasa BCV)`,'',`${d.tipo} · ${d.nom}`,d.tipo==='Delivery'?`Dirección: ${d.dir}`:null,d.pic?`Picante adicional: ${d.pic}`:null,d.pago?`Pago: ${d.pago}`:null,d.nota?`Nota: ${d.nota}`:null].filter(x=>x!==null).join('\n')}
 cf.addEventListener('submit',e=>{e.preventDefault();
  const d={tipo:(cf.querySelector('[name=tipo]:checked')||{}).value||'',nom:fld('nom').value.trim(),dir:fld('dir').value.trim(),pago:fld('pago').value,pic:(cf.querySelector('[name=pic]:checked')||{}).value||'',nota:fld('nota').value.trim()};
  const bad=[];
@@ -515,7 +541,7 @@ const shots=Object.entries(PH).flatMap(([id,arr])=>arr.map(x=>({id,img:x[0],n:x[
 stage.innerHTML=`<section class="pa"><div class="ph"><video id="av" src="img/v-a-birria.mp4" poster="img/p-a-birria.jpg" autoplay muted loop playsinline preload="auto"></video><span class="stamp" id="ast">Tacos de birria</span></div><div class="lst"><h2>TACOS</h2><div class="sub">$3.75 cada uno</div>${[{n:'Birria',d:'Res adobada con chiles mexicanos',p:'3.75'},{n:'Pastor',d:'Cerdo adobado, piña y salsa endiablada',p:'3.75'},{n:'Dorados',d:'Carne molida, guacamole y frijoles',p:'3.75'},{n:'Pollo',d:'Cebolla, cilantro y salsa endiablada',p:'3.75'},{n:'Con queso',d:'Cualquier taco',p:'4.5'}].map(it).join('')}</div></section>
 <section class="pb" id="pb"><span class="bcv">Precios en dólares · Tasa BCV</span>${G.map(g=>`<div class="grp">${g.k||g.pg?`<span class="k">${g.id==='dia'?g.k:e2(g.k)}${g.k&&g.pg?' · ':''}${g.pg}</span>`:''}<h2${g.id==='dia'?' style="font-size:84px"':''}>${e2(g.t)}</h2>${g.items.map(it).join('')}${g.qr?'<div class="qrbox"><div class="qr"><img src="img/qr-resena.png" width="240" height="240" alt=""></div><p>Escanea y déjanos tu reseña en Google</p></div>':''}</div>`).join('')}</section>
 <section class="pc">${shots.map(x=>`<div class="shot">${x.img.startsWith('v:')?`<video data-src="img/v-${x.img.slice(2)}.mp4" poster="img/p-${x.img.slice(2)}.jpg" muted loop playsinline preload="none"></video>`:`<img src="img/c-${x.img}.jpg" alt="">`}<div class="cap"><b>${e2(x.n)}</b>${x.p?`<span class="price">${money(x.p)}</span>`:''}</div></div>`).join('')}</section>
-<footer class="tvfoot"><span class="logo">CUATE</span><span id="tick">Comida mexicana · Maracaibo</span><span class="sp"></span><span>Precios en dólares a tasa BCV</span></footer>`;
+<footer class="tvfoot"><span class="logo">CUATE</span><span id="tick">Comida mexicana · Maracaibo</span><span class="sp"></span><span id="tvtasa">Precios en dólares a tasa BCV</span></footer>`;
 const grps=[...stage.querySelectorAll('.grp')],shEls=[...stage.querySelectorAll('.shot')],pb=$('#pb');
 let gi=-1,t0=0,tmr=null,t1=null;
 function reloj(){if(!PROMO_HOY)return;const f=faltaCierre(),h=new Date().getHours();
