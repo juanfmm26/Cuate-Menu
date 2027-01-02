@@ -424,9 +424,10 @@ document.body.insertAdjacentHTML('beforeend',`<div class="ob" id="ob" hidden><bu
 <p class="nt">Precios a tasa BCV. El delivery se cobra aparte según la zona y te confirmamos el total por WhatsApp.</p>
 <p class="nt cl" id="chora" hidden>Ahora estamos cerrados. Abrimos a las 4 pm; envíanos tu pedido y te respondemos apenas abramos.</p>
 <form class="fm" id="cf" novalidate>
-<fieldset class="seg" aria-describedby="e-tipo"><legend>¿Cómo lo quieres?</legend><div class="op"><label><input type="radio" name="tipo" value="Para llevar">Para llevar</label><label><input type="radio" name="tipo" value="Delivery">Delivery</label></div><p class="er" id="e-tipo" hidden>Elige para llevar o delivery.</p></fieldset>
+<fieldset class="seg" aria-describedby="e-tipo"><legend>¿Cómo lo quieres?</legend><div class="op"><label><input type="radio" name="tipo" value="Pick-up">Pick-up</label><label><input type="radio" name="tipo" value="Delivery">Delivery</label></div><p class="er" id="e-tipo" hidden>Elige pick-up o delivery.</p></fieldset>
 <div><label for="f-nom">Nombre</label><input id="f-nom" name="nom" autocomplete="name" aria-describedby="e-nom"><p class="er" id="e-nom" hidden>Escribe tu nombre.</p></div>
 <div id="w-dir" hidden><label for="f-dir">Dirección</label><textarea id="f-dir" name="dir" rows="2" autocomplete="street-address" placeholder="Calle, edificio o casa y un punto de referencia" aria-describedby="e-dir"></textarea><p class="er" id="e-dir" hidden>Escribe la dirección para el delivery.</p></div>
+<fieldset class="seg"><legend>¿Picante adicional?</legend><div class="op"><label><input type="radio" name="pic" value="Sí">Sí</label><label><input type="radio" name="pic" value="No">No</label></div></fieldset>
 <div><label for="f-pago">¿Cómo vas a pagar?</label><select id="f-pago" name="pago"><option value="">Lo decido después</option><option>Efectivo en divisas</option><option>Pago móvil</option><option>Punto de venta</option><option>Zelle</option><option>Binance</option></select></div>
 <div><label for="f-nota">Nota (opcional)</label><textarea id="f-nota" name="nota" rows="2" placeholder="Ej.: sin cebolla, salsa aparte"></textarea></div>
 <button class="send" type="submit">Enviar pedido por WhatsApp</button>
@@ -464,9 +465,9 @@ const dirOn=()=>{const d=(cf.querySelector('[name=tipo]:checked')||{}).value==='
 cf.addEventListener('input',e=>{const t=e.target;if(t.name==='tipo'){dirOn();$('#e-tipo').hidden=true}if(t.getAttribute('aria-invalid')==='true'&&t.value.trim()){t.removeAttribute('aria-invalid');const er=$('#e-'+t.name);if(er)er.hidden=true}
  F={tipo:(cf.querySelector('[name=tipo]:checked')||{}).value||'',nom:fld('nom').value,dir:fld('dir').value,pago:fld('pago').value};try{localStorage.setItem(FK,JSON.stringify(F))}catch(e){}});
 function msg(d){const L=Object.values(C).map(v=>{const it=IT[v.k];return `${v.q} × ${it.n}${v.o?' ('+v.o+')':''} — ${money(it.p*v.q)}`});
- return ['Hola Cuate, quiero hacer un pedido:','',...L,'',`Total: ${money(total())} (tasa BCV)`,'',`${d.tipo} · ${d.nom}`,d.tipo==='Delivery'?`Dirección: ${d.dir}`:null,d.pago?`Pago: ${d.pago}`:null,d.nota?`Nota: ${d.nota}`:null].filter(x=>x!==null).join('\n')}
+ return ['Hola Cuate, quiero hacer un pedido:','',...L,'',`Total: ${money(total())} (tasa BCV)`,'',`${d.tipo} · ${d.nom}`,d.tipo==='Delivery'?`Dirección: ${d.dir}`:null,d.pic?`Picante adicional: ${d.pic}`:null,d.pago?`Pago: ${d.pago}`:null,d.nota?`Nota: ${d.nota}`:null].filter(x=>x!==null).join('\n')}
 cf.addEventListener('submit',e=>{e.preventDefault();
- const d={tipo:(cf.querySelector('[name=tipo]:checked')||{}).value||'',nom:fld('nom').value.trim(),dir:fld('dir').value.trim(),pago:fld('pago').value,nota:fld('nota').value.trim()};
+ const d={tipo:(cf.querySelector('[name=tipo]:checked')||{}).value||'',nom:fld('nom').value.trim(),dir:fld('dir').value.trim(),pago:fld('pago').value,pic:(cf.querySelector('[name=pic]:checked')||{}).value||'',nota:fld('nota').value.trim()};
  const bad=[];
  $('#e-tipo').hidden=!!d.tipo;if(!d.tipo)bad.push(cf.querySelector('[name=tipo]'));
  const chk=(n,ok)=>{const el=fld(n);$('#e-'+n).hidden=ok;if(ok)el.removeAttribute('aria-invalid');else{el.setAttribute('aria-invalid','true');bad.push(el)}};
